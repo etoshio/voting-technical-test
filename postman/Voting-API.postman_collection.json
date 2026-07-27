@@ -1,0 +1,14 @@
+{
+  "info": {
+    "name": "Voting API - Avaliação Técnica",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key":"baseUrl","value":"http://localhost:8080"},{"key":"agendaId","value":"1"}],
+  "item": [
+    {"name":"1 - Criar pauta","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"Aprovação do orçamento\",\n  \"description\": \"Votação do orçamento anual\"\n}"},"url":"{{baseUrl}}/api/v1/agendas"}},
+    {"name":"2 - Abrir sessão (60s default)","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{}"},"url":"{{baseUrl}}/api/v1/agendas/{{agendaId}}/sessions"}},
+    {"name":"3 - Votar SIM","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"associateId\": \"assoc-001\",\n  \"vote\": \"Sim\"\n}"},"url":"{{baseUrl}}/api/v1/agendas/{{agendaId}}/votes"}},
+    {"name":"4 - Resultado","request":{"method":"GET","url":"{{baseUrl}}/api/v1/agendas/{{agendaId}}/results"}},
+    {"name":"5 - Tela mobile inicial","request":{"method":"GET","url":"{{baseUrl}}/api/v1/mobile/home"}}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "FORMULARIO": {
+    "tipo": "FORMULARIO",
+    "titulo": "Exemplo",
+    "itens": [
+      {"tipo": "TEXTO", "texto": "Texto informativo"},
+      {"tipo": "INPUT_TEXTO", "id": "campoTexto", "titulo": "Campo de texto", "valor": ""},
+      {"tipo": "INPUT_NUMERO", "id": "campoNumero", "titulo": "Campo numérico", "valor": 60},
+      {"tipo": "INPUT_DATA", "id": "campoData", "titulo": "Campo data", "valor": "01/01/2026"}
+    ],
+    "botaoOk": {"texto": "Confirmar", "url": "http://localhost:8080/api/v1/exemplo", "body": {}},
+    "botaoCancelar": {"texto": "Cancelar", "url": "http://localhost:8080/api/v1/mobile/home"}
+  },
+  "SELECAO": {
+    "tipo": "SELECAO",
+    "titulo": "Lista de seleção",
+    "itens": [
+      {"texto": "Opção 1", "url": "http://localhost:8080/api/v1/opcao/1", "body": {"id": 1}},
+      {"texto": "Opção 2", "url": "http://localhost:8080/api/v1/opcao/2"}
+    ]
+  }
+}
