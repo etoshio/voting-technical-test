@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: voting
+      POSTGRES_USER: voting
+      POSTGRES_PASSWORD: voting
+    ports:
+      - "5432:5432"
+    volumes:
+      - voting_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voting -d voting"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/voting
+      DB_USERNAME: voting
+      DB_PASSWORD: voting
+      CALLBACK_BASE_URL: http://localhost:8080
+      ELIGIBILITY_ENABLED: "false"
+    ports:
+      - "8080:8080"
+
+volumes:
+  voting_pgdata:
